@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://dw2gfafh7bmyo"]
+
+[ext_resource type="Script" uid="uid://bk1ex2gs8uev3" path="res://nemico_mago.gd" id="1_5er4j"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_brf8n"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5er4j"]
+albedo_color = Color(0.7263044, 0.0004020843, 0.7262993, 1)
+emission_enabled = true
+emission = Color(0.68635195, 0.16954613, 0.999993, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="PrismMesh" id="PrismMesh_lr3hh"]
+material = SubResource("StandardMaterial3D_5er4j")
+size = Vector3(0.8, 0.8, 0.8)
+
+[node name="NemicoMago" type="Area3D"]
+script = ExtResource("1_5er4j")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_brf8n")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("PrismMesh_lr3hh")

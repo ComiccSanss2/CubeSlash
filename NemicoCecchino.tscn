@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://d2hb4uhgasp80"]
+
+[ext_resource type="Script" uid="uid://bn3eqlleqnw72" path="res://nemico_cecchino.gd" id="1_vrhrb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pcqlw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vrhrb"]
+albedo_color = Color(1, 1, 0.09411765, 1)
+emission_enabled = true
+emission = Color(0.8862745, 0.89411765, 0, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_osh2a"]
+material = SubResource("StandardMaterial3D_vrhrb")
+size = Vector3(0.8, 0.8, 0.8)
+
+[node name="NemicoCecchino" type="Area3D"]
+script = ExtResource("1_vrhrb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_pcqlw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_osh2a")

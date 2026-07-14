@@ -1,0 +1,130 @@
+[gd_scene load_steps=13 format=3 uid="uid://c0phongd8gdyf"]
+
+[ext_resource type="Script" uid="uid://bl1jdv22by1kc" path="res://mondo.gd" id="1_662ot"]
+[ext_resource type="PackedScene" uid="uid://dilblq3l6iqrn" path="res://guerriero.tscn" id="1_uwo7n"]
+[ext_resource type="PackedScene" uid="uid://d4cogc6oltgxx" path="res://Nemico.tscn" id="2_dteo8"]
+[ext_resource type="Shader" uid="uid://6o3uc0k7b2y8" path="res://mondo.gdshader" id="2_fg1lv"]
+[ext_resource type="PackedScene" uid="uid://c7y6445vyi5yt" path="res://ostacolo_neon.tscn" id="5_rr4o1"]
+[ext_resource type="PackedScene" uid="uid://ce2vofci68xsj" path="res://bumper_neon.tscn" id="6_1yrlr"]
+[ext_resource type="PackedScene" uid="uid://b2m717p28knew" path="res://MenuPotenziamenti.tscn" id="7_b0ivs"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7cglf"]
+albedo_color = Color(0.12941177, 0.12941177, 0.6313726, 1)
+emission_enabled = true
+emission = Color(0.09019608, 0.30980393, 0.5137255, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rr4o1"]
+render_priority = 0
+shader = ExtResource("2_fg1lv")
+shader_parameter/colore_sfondo = Color(0.03, 0.01, 0.08, 1)
+shader_parameter/colore_griglia = Color(0, 0.8, 1, 1)
+shader_parameter/dimensione_cella = 1.5
+shader_parameter/spessore_linea = 0.02
+shader_parameter/potenza_luce = 2.2
+shader_parameter/inizio_dissolvenza = 15.0
+shader_parameter/fine_dissolvenza = 40.0
+
+[sub_resource type="Environment" id="Environment_7cglf"]
+background_mode = 1
+background_color = Color(0.082577, 0.107806735, 0.20461112, 1)
+tonemap_mode = 3
+glow_enabled = true
+glow_levels/1 = 1.0
+glow_levels/2 = 1.0
+glow_normalized = true
+glow_intensity = 0.2
+glow_strength = 1.15
+glow_bloom = 0.05
+glow_blend_mode = 0
+adjustment_enabled = true
+adjustment_contrast = 1.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fg1lv"]
+render_priority = 0
+shader = ExtResource("2_fg1lv")
+shader_parameter/colore_sfondo = Color(0.04, 0.02, 0.09, 1)
+shader_parameter/colore_griglia = Color(6.9789587e-07, 0.31726798, 0.37850022, 1)
+shader_parameter/dimensione_cella = 1.5
+shader_parameter/spessore_linea = 0.02
+shader_parameter/potenza_luce = 1.8
+shader_parameter/inizio_dissolvenza = 15.0
+shader_parameter/fine_dissolvenza = 40.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_rr4o1"]
+material = SubResource("ShaderMaterial_fg1lv")
+size = Vector2(150, 150)
+
+[node name="Mondo" type="Node3D"]
+script = ExtResource("1_662ot")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_7cglf")
+use_collision = true
+size = Vector3(150, 1, 150)
+material = SubResource("ShaderMaterial_rr4o1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_7cglf")
+
+[node name="Guerriero" parent="." instance=ExtResource("1_uwo7n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.073391, 0)
+
+[node name="Nemico" parent="." instance=ExtResource("2_dteo8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.98453, 0.9703026, 0)
+
+[node name="Nemico2" parent="." instance=ExtResource("2_dteo8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.449567, 1.6207504, 9.65937)
+
+[node name="Nemico3" parent="." instance=ExtResource("2_dteo8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.480609, 1.6207504, -12.141916)
+
+[node name="GrigliaNeon" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_rr4o1")
+
+[node name="OstacoloNeon" parent="." instance=ExtResource("5_rr4o1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.60488, 2.0166516, 0)
+
+[node name="OstacoloNeon2" parent="." instance=ExtResource("5_rr4o1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.60488, 2.0166516, 47.75963)
+
+[node name="OstacoloNeon3" parent="." instance=ExtResource("5_rr4o1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.545433, 2.0166516, 47.75963)
+
+[node name="OstacoloNeon4" parent="." instance=ExtResource("5_rr4o1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.545433, 2.0166516, -0.34723663)
+
+[node name="OstacoloNeon5" parent="." instance=ExtResource("5_rr4o1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.545433, 2.0166516, -52.86052)
+
+[node name="OstacoloNeon6" parent="." instance=ExtResource("5_rr4o1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.618782, 2.0166516, -52.86052)
+
+[node name="OstacoloNeon7" parent="." instance=ExtResource("5_rr4o1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6949158, 2.0166516, -30.363724)
+
+[node name="OstacoloNeon8" parent="." instance=ExtResource("5_rr4o1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6949158, 2.0166516, 27.754715)
+
+[node name="BumperNeon" parent="." instance=ExtResource("6_1yrlr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.355396, 0.59250927, -23.950916)
+
+[node name="BumperNeon2" parent="." instance=ExtResource("6_1yrlr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.90148, 0.59250927, -23.950916)
+
+[node name="BumperNeon3" parent="." instance=ExtResource("6_1yrlr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.90148, 0.59250927, 16.158905)
+
+[node name="BumperNeon4" parent="." instance=ExtResource("6_1yrlr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.706688, 0.59250927, 16.158905)
+
+[node name="BumperNeon5" parent="." instance=ExtResource("6_1yrlr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.050623894, 0.59250927, 50.869995)
+
+[node name="BumperNeon6" parent="." instance=ExtResource("6_1yrlr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.050623894, 0.59250927, -49.893295)
+
+[node name="MenuPotenziamenti" parent="." instance=ExtResource("7_b0ivs")]
+visible = false

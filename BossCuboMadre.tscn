@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://djdib0txtr6gp"]
+
+[ext_resource type="Script" uid="uid://xj1nncf4vm2a" path="res://boss_cubo_madre.gd" id="1_ovbf1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qsuha"]
+size = Vector3(3.5, 3.5, 3.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fnpg3"]
+albedo_color = Color(1, 0, 0.43137255, 1)
+emission_enabled = true
+emission = Color(1, 0, 0.35686275, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_iwat1"]
+material = SubResource("StandardMaterial3D_fnpg3")
+size = Vector3(3.5, 3.5, 3.5)
+
+[node name="BossCuboMadre" type="Area3D"]
+script = ExtResource("1_ovbf1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_qsuha")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_iwat1")
