@@ -109,22 +109,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6949158, 2.0166516, -30.36
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6949158, 2.0166516, 27.754715)
 
 [node name="BumperNeon" parent="." instance=ExtResource("6_1yrlr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.355396, 0.59250927, -23.950916)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.355396, 0.259686, -23.950916)
 
 [node name="BumperNeon2" parent="." instance=ExtResource("6_1yrlr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.90148, 0.59250927, -23.950916)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.90148, 0.259686, -23.950916)
 
 [node name="BumperNeon3" parent="." instance=ExtResource("6_1yrlr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.90148, 0.59250927, 16.158905)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.90148, 0.259686, 16.158905)
 
 [node name="BumperNeon4" parent="." instance=ExtResource("6_1yrlr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.706688, 0.59250927, 16.158905)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.706688, 0.259686, 16.158905)
 
 [node name="BumperNeon5" parent="." instance=ExtResource("6_1yrlr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.050623894, 0.59250927, 50.869995)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.050623894, 0.259686, 50.869995)
 
 [node name="BumperNeon6" parent="." instance=ExtResource("6_1yrlr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.050623894, 0.59250927, -49.893295)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.050623894, 0.259686, -49.893295)
 
 [node name="MenuPotenziamenti" parent="." instance=ExtResource("7_b0ivs")]
 visible = false

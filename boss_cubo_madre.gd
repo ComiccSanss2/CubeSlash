@@ -1,6 +1,6 @@
 extends Area3D
 
-@export var vite_boss: int = 3
+@export var vite_boss: int = 6
 @export var tempo_tra_ondate: float = 3.5
 @export var tempo_tra_salti: float = 6.0
 
